@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101820">
+  <title>BLACKSITE: Operation Dusk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="BLACKSITE Operation Dusk">
+    <div id="loading">جارٍ تجهيز منطقة العمليات…</div>
+    <div id="hud" class="hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">B</span><div><strong>BLACKSITE</strong><small>OPERATION DUSK</small></div></div>
+        <div class="mission"><span class="live-dot"></span><span id="mission-state">تسلّل إلى القاعدة</span></div>
+        <button id="pause-btn" class="hud-button" aria-label="إيقاف مؤقت">Ⅱ</button>
+      </header>
+      <section class="objective-panel"><small>الهدف الحالي</small><strong id="objective-text">اعثر على ملف الاستخبارات</strong><div class="objective-line"><span id="objective-progress"></span></div></section>
+      <div id="alert" class="alert hidden">⚠ تم رصدك — ابتعد عن مجال رؤية الحراس</div>
+      <div class="bottom-left"><div class="status-label">الحالة <b id="status-text">متخفٍ</b></div><div class="health-track"><span id="health-fill"></span></div><small>الصحة <b id="health-number">100</b></small></div>
+      <div class="bottom-right"><div class="ammo"><strong id="ammo-number">12</strong><span>/ 48</span><small>ذخيرة تدريبية</small></div><div class="crosshair">＋</div></div>
+      <div class="compass">N <span>·</span> NE <span>·</span> E <span>·</span> SE <span>·</span> S</div>
+      <div id="toast" class="toast"></div>
+      <div id="mobile-controls">
+        <div id="joystick" class="joystick"><div id="stick" class="stick"></div></div>
+        <div class="action-buttons"><button id="fire-btn" class="action fire">إطلاق</button><button id="crouch-btn" class="action">انحناء</button><button id="interact-btn" class="action">تفاعل</button><button id="view-btn" class="action view">منظور ثالث</button></div>
+      </div>
+      <div id="desktop-hint">WASD حركة · اسحب لتدوير الكاميرا · F تبديل المنظور · E تفاعل · Shift ركض · Ctrl انحناء · زر الفأرة إطلاق</div>
+    </div>
+    <section id="menu" class="overlay">
+      <div class="menu-card">
+        <div class="eyebrow">TACTICAL STEALTH EXPERIENCE</div>
+        <h1>BLACK<span>SITE</span></h1>
+        <p class="subtitle">OPERATION DUSK</p>
+        <div class="menu-rule"></div>
+        <p class="briefing">تسلّل إلى منشأة معزولة، استرجع ملفاً استخباراتياً، ثم غادر إلى نقطة الاستخراج. ابقَ خارج مجال رؤية الحراس.</p>
+        <div class="briefing-grid"><div><small>نوع المهمة</small><b>استطلاع واستخراج</b></div><div><small>المنطقة</small><b>المرفأ الصناعي</b></div><div><small>التهديد</small><b>حراسة دورية</b></div></div>
+        <button id="start-btn" class="primary-btn">بدء العملية <span>←</span></button>
+        <small class="disclaimer">نسخة تجريبية أولية — جميع العناصر داخل اللعبة خيالية.</small>
+      </div>
+    </section>
+    <section id="pause-menu" class="overlay hidden"><div class="menu-card compact"><div class="eyebrow">MISSION PAUSED</div><h2>إيقاف مؤقت</h2><p>العملية متوقفة مؤقتاً.</p><button id="resume-btn" class="primary-btn">متابعة العملية</button><button id="restart-btn" class="secondary-btn">إعادة المهمة</button></div></section>
+    <section id="result-menu" class="overlay hidden"><div class="menu-card compact"><div class="eyebrow">MISSION REPORT</div><h2 id="result-title">اكتملت المهمة</h2><p id="result-text">تم استرجاع الملف بنجاح.</p><button id="again-btn" class="primary-btn">إعادة اللعب</button></div></section>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
