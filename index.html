@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b1218">
+<title>BLACKSITE: Operation Dusk</title><link rel="stylesheet" href="style.css">
+</head><body>
+<main id="game-shell" aria-label="BLACKSITE Operation Dusk">
+<div id="loading">جارٍ تجهيز منطقة العمليات…</div>
+<div id="hud" class="hidden">
+<header class="topbar"><button id="pause-btn" class="icon-btn pause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><div class="mission"><i class="live-dot"></i><span id="mission-state">تسلّل إلى القاعدة</span></div><div class="brand"><span class="brand-mark">B</span><div><strong>BLACKSITE</strong><small>OPERATION DUSK</small></div></div></header>
+<div class="compass">N <span>·</span> NE <span>·</span> E <span>·</span> SE <span>·</span> S</div>
+<section class="objective-panel"><small>الهدف الحالي</small><strong id="objective-text">اعثر على ملف الاستخبارات</strong><div class="objective-line"><span id="objective-progress"></span></div></section>
+<div id="alert" class="alert hidden">⚠ تم رصدك</div>
+<div class="status-panel"><div class="status-label">الحالة <b id="status-text">متخفٍ</b></div><div class="health-track"><span id="health-fill"></span></div><small>الصحة <b id="health-number">100</b></small></div>
+<div class="weapon-panel"><div class="weapon-name" id="weapon-name">بندقية تكتيكية</div><strong id="ammo-number">30</strong><span>/ <b id="reserve-number">120</b></span><div class="weapon-icons"><span>▰</span><span>5.56</span></div></div>
+<div class="crosshair" aria-hidden="true"></div><div id="toast" class="toast"></div>
+<div id="mobile-controls">
+<div id="joystick" class="joystick" aria-label="عصا الحركة"><div id="stick" class="stick"></div></div>
+<div class="right-controls">
+<button id="fire-btn" class="control fire" aria-label="إطلاق النار" title="إطلاق النار"><svg viewBox="0 0 48 48"><path d="M5 22h22l5-5h8v14h-8l-5-5H5zM13 26l3 12h8l-2-12M32 17v-5h6v5"/></svg></button>
+<button id="aim-btn" class="control" aria-label="تصويب" title="تصويب"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="5"/><path d="M24 2v10M24 36v10M2 24h10M36 24h10"/></svg></button>
+<button id="jump-btn" class="control" aria-label="قفز" title="قفز"><svg viewBox="0 0 48 48"><path d="M24 7l-8 10h5v11h7V17h5zM10 39h28M14 32l-4 7M34 32l4 7"/></svg></button>
+<button id="crouch-btn" class="control" aria-label="انحناء" title="انحناء"><svg viewBox="0 0 48 48"><circle cx="30" cy="10" r="5"/><path d="M26 17l-8 9 10 5 8-7M18 26l-7 10h13M27 31l-3 9h12"/></svg></button>
+<button id="prone-btn" class="control" aria-label="انبطاح" title="انبطاح"><svg viewBox="0 0 48 48"><circle cx="10" cy="25" r="5"/><path d="M15 26h21l6 7M20 26l-5 9M29 26l-2 9M3 39h42"/></svg></button>
+<button id="stand-btn" class="control" aria-label="وقوف" title="وقوف"><svg viewBox="0 0 48 48"><circle cx="24" cy="7" r="5"/><path d="M24 13v15M24 18l-10 8M24 18l10 8M24 28l-9 15M24 28l9 15"/></svg></button>
+<button id="view-btn" class="control view" aria-label="تبديل المنظور" title="تبديل المنظور"><svg viewBox="0 0 48 48"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="6"/><path d="M8 8l6 6M40 8l-6 6"/></svg><small>TPP/FPP</small></button>
+<button id="reload-btn" class="control" aria-label="إعادة تلقيم" title="إعادة تلقيم"><svg viewBox="0 0 48 48"><path d="M39 18A16 16 0 0 0 10 14L6 19M6 19V9M6 19h10M9 30a16 16 0 0 0 29 4l4-5M42 29v10M42 29H32"/></svg></button>
+<button id="weapon-btn" class="control small-control" aria-label="تبديل السلاح" title="تبديل السلاح"><svg viewBox="0 0 48 48"><path d="M5 17h38v8H5zM12 25v10h8V25M31 25v6h7v-6"/><path d="M9 13h30"/></svg></button>
+<button id="interact-btn" class="control small-control" aria-label="تفاعل" title="تفاعل"><svg viewBox="0 0 48 48"><path d="M18 24V10a4 4 0 0 1 8 0v12-7a4 4 0 0 1 8 0v10-5a4 4 0 0 1 8 0v12c0 8-6 13-14 13h-4c-5 0-8-3-11-7L5 28a4 4 0 0 1 6-5l7 7"/></svg></button>
+</div></div>
+<div id="desktop-hint">WASD حركة · اسحب لتدوير الكاميرا · F تبديل المنظور · Space قفز · C انحناء · Z انبطاح · R تلقيم</div>
+</div>
+<section id="menu" class="overlay"><div class="menu-card"><div class="eyebrow">TACTICAL STEALTH EXPERIENCE</div><h1>BLACK<span>SITE</span></h1><p class="subtitle">OPERATION DUSK</p><div class="menu-rule"></div><p class="briefing">تسلّل إلى منشأة معزولة، استرجع ملفاً استخباراتياً، ثم غادر إلى نقطة الاستخراج. ابقَ خارج مجال رؤية الحراس.</p><div class="briefing-grid"><div><small>نوع المهمة</small><b>استطلاع واستخراج</b></div><div><small>المنطقة</small><b>المرفأ الصناعي</b></div><div><small>التهديد</small><b>حراسة دورية</b></div></div><button id="start-btn" class="primary-btn">بدء العملية <span>←</span></button><small class="disclaimer">نسخة تجريبية — جميع العناصر خيالية.</small></div></section>
+<section id="pause-menu" class="overlay hidden"><div class="menu-card compact"><div class="eyebrow">MISSION PAUSED</div><h2>إيقاف مؤقت</h2><p>العملية متوقفة مؤقتاً.</p><button id="resume-btn" class="primary-btn">متابعة العملية</button><button id="restart-btn" class="secondary-btn">إعادة المهمة</button></div></section>
+<section id="result-menu" class="overlay hidden"><div class="menu-card compact"><div class="eyebrow">MISSION REPORT</div><h2 id="result-title">اكتملت المهمة</h2><p id="result-text">تم استرجاع الملف بنجاح.</p><button id="again-btn" class="primary-btn">إعادة اللعب</button></div></section>
+</main><script type="module" src="game.js"></script></body></html>
